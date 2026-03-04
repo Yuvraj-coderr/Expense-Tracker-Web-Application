@@ -1,0 +1,162 @@
+QUICK START - EXPENSE TRACKER
+
+⚠️  IMPORTANT: Before running the app, you MUST have MongoDB running!
+
+================================
+OPTION 1: Use Local MongoDB
+================================
+
+1. Install MongoDB Community Edition from:
+   https://www.mongodb.com/try/download/community
+
+2. Start MongoDB (Windows):
+   - mongod (in a separate terminal)
+   OR
+   - Services → MongoDB Server (if installed as service)
+
+3. Verify connection:
+   mongosh (or mongo in older versions)
+   If you see a connection success, you're good.
+
+================================
+OPTION 2: Use MongoDB Atlas (Cloud)
+================================
+
+1. Go to https://www.mongodb.com/cloud/atlas
+2. Create a free account
+3. Create a cluster
+4. Get your connection string (looks like):
+   mongodb+srv://username:password@cluster.mongodb.net/expense_tracker
+
+================================
+CONFIGURE .env
+================================
+
+1. Open: c:\Users\admin\Downloads\new exp\expense-tracker\server\.env
+
+2. Set these values:
+   PORT=5000
+   MONGO_URI=mongodb://localhost:27017/expense_tracker
+   (OR use your MongoDB Atlas connection string)
+   JWT_SECRET=your_secret_key_here_123
+
+3. Save the file
+
+================================
+SETUP IN VS CODE
+================================
+
+1. Open this folder in VS Code:
+   c:\Users\admin\Downloads\new exp\expense-tracker
+
+2. Open a new terminal in VS Code (Ctrl+`)
+
+3. Install all dependencies:
+   npm run install-all
+
+   This will install both server and client packages.
+
+================================
+START THE APPLICATION
+================================
+
+1. In the VS Code terminal, run:
+   npm run dev
+
+   This will start both the backend server (port 5000) and frontend (port 3000)
+   in development mode using concurrently.
+
+2. The terminal will show:
+   - Backend: 🚀 Expense Tracker Server running on http://localhost:5000
+   - Frontend: VITE v... ready in ... ms (port 3000)
+
+3. Open your browser and go to:
+   http://localhost:3000
+
+================================
+NEXT STEPS IN THE APP
+================================
+
+1. Click "Register" on the landing page
+2. Enter:
+   - Name: Your name
+   - Email: Any email address
+   - Password: Any password
+
+3. After registration, you'll be automatically redirected to the Dashboard
+
+4. Use the Dashboard to:
+   - View expense summary
+   - Set monthly budget
+   - See charts and analytics
+
+5. Go to Expenses page to:
+   - Add new expenses
+   - Filter by date, category, amount
+   - Edit or delete expenses
+
+6. Go to Profile page to:
+   - View your information
+   - Update your monthly budget
+
+================================
+TROUBLESHOOTING
+================================
+
+If MongoDB Connection Error:
+- Make sure MongoDB is running
+  Windows: mongod (in Command Prompt/PowerShell)
+  OR Services app → MongoDB Server
+- Verify MONGO_URI in server/.env points to your MongoDB instance
+- Default local: mongodb://localhost:27017/expense_tracker
+
+If Port 5000 Already in Use:
+- Change PORT in server/.env to a different number (e.g., 5001)
+- Update client/.env VITE_API_URL accordingly (http://localhost:5001/api)
+
+If Port 3000 Already in Use:
+- Modify client/vite.config.js server.port to different number
+
+If "Cannot find module" errors:
+- Run: npm run install-all (from root directory)
+- Delete node_modules folders and try again
+
+If Authentication fails after login/register:
+- Check browser console for API errors
+- Verify JWT_SECRET is set in server/.env
+- Check MongoDB is running and connected
+- Restart both server and client
+
+2. Press Ctrl+Shift+P → Tasks: Run Task
+
+3. Select: RUN ALL (Build Frontend + Start Server)
+
+4. Wait for: "Server running on port 5000"
+
+5. Open: http://localhost:5000
+
+================================
+TROUBLESHOOTING
+================================
+
+If server fails to start:
+
+❌ "MongoDB connection failed"
+   → Check MONGO_URI in .env
+   → Ensure MongoDB is running (mongod)
+
+❌ "Cannot find module"
+   → Delete node_modules/ in server folder
+   → Run: npm install in server/
+
+❌ "Port 5000 already in use"
+   → Change PORT in .env to 5001
+   → Or kill process using port 5000:
+      netstat -ano | findstr :5000
+      taskkill /PID <PID> /F
+
+❌ "Frontend won't build"
+   → Delete client/node_modules
+   → Run: npm install in client/
+
+================================
